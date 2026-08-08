@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Robotree AI Agent</title>
+  <meta name="description" content="Robotree AI Agent – Your intelligent voice assistant powered by Groq AI. Ask questions, analyze images, and use the built-in calculator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ── HEADER ──────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <img src="robotree_logo.png" alt="Robotree Logo" class="logo-img"/>
+        <div class="logo-text-block">
+          <span class="logo-name">Robotree</span>
+          <span class="logo-sub">AI Agent</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="status-pill" id="connectionStatus">
+          <span class="status-dot"></span>
+          <span class="status-text">Ready</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN ────────────────────────────────────────── -->
+  <main class="main-wrap">
+
+    <!-- Chat Panel -->
+    <section class="chat-panel">
+
+      <!-- Avatar area -->
+      <div class="avatar-zone">
+        <div class="avatar-blob" id="avatarRing">
+          <img src="robotree_logo.png" alt="Robotree" class="avatar-logo"/>
+          <div class="sound-bars" id="soundBars">
+            <span class="bar"></span><span class="bar"></span>
+            <span class="bar"></span><span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </div>
+        <h1 class="agent-name">Robotree AI Agent</h1>
+        <p class="agent-hint" id="assistantSubtitle">Click the mic button and start talking</p>
+      </div>
+
+      <!-- Chat messages -->
+      <div class="chat-messages" id="chatHistory">
+        <div class="welcome-card">
+          <span class="welcome-emoji">👋</span>
+          <p>Hello! I'm <strong>Robotree AI Agent</strong>. Ask me anything — type, speak, or upload an image. Say <strong>"open calculator"</strong> to launch the calculator.</p>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+
+        <!-- Left tools -->
+        <div class="tool-group">
+          <button class="tool-btn" id="clearBtn" title="Clear conversation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+            <span>Clear</span>
+          </button>
+
+          <button class="tool-btn" id="cameraBtn" title="Open camera">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>Camera</span>
+          </button>
+
+          <label class="tool-btn" id="uploadBtn" title="Upload image for analysis">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Analyze</span>
+            <input type="file" id="imageUpload" accept="image/*" style="display:none"/>
+          </label>
+
+          <button class="tool-btn" id="calcBtn" title="Calculator">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="10" y2="14"/><line x1="12" x2="12" y1="10" y2="18"/><line x1="8" x2="8" y1="10" y2="18"/></svg>
+            <span>Calc</span>
+          </button>
+        </div>
+
+        <!-- Mic button (center) -->
+        <button class="mic-btn" id="micBtn" title="Hold to speak">
+          <svg id="micIcon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          <svg id="stopIcon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          <span class="mic-label" id="micLabel">Tap to speak</span>
+        </button>
+
+        <!-- Placeholder for symmetry -->
+        <div class="tool-group tool-right"></div>
+      </div>
+
+      <!-- Text input row -->
+      <div class="input-row">
+        <div class="input-wrap">
+          <!-- Image preview inside input -->
+          <div class="img-preview-row" id="imgPreviewRow" style="display:none">
+            <img id="imgPreviewThumb" src="" alt="preview"/>
+            <button class="remove-img-btn" id="removeImgBtn">✕</button>
+          </div>
+          <input type="text" id="textInput" class="text-field" placeholder="Type a message or question…" autocomplete="off"/>
+        </div>
+        <button class="send-btn" id="sendBtn" title="Send">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ── FOOTER ───────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img src="robotree_logo.png" alt="Robotree" class="footer-logo"/>
+      <div class="footer-info">
+        <p class="footer-title">Robotree Robotics LLP</p>
+        <p class="footer-address">📍 Unit No. 404, 3rd Floor, Plot No. 33, Asansol Sentrum, Senraleigh Road, Shristinagar, Phase 1B, Kanyapur, Asansol, West Bengal — 713305 (near HLG Hospital)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── FLOATING CALCULATOR (draggable) ─────────────── -->
+  <div class="float-calc" id="floatCalc" style="display:none">
+    <div class="fc-header" id="fcHandle">
+      <span class="fc-title">Calculator</span>
+      <button class="fc-close" id="fcClose">✕</button>
+    </div>
+    <div class="fc-display">
+      <div class="fc-expr" id="calcExpression"></div>
+      <div class="fc-result" id="calcResult">0</div>
+    </div>
+    <div class="fc-grid">
+      <button class="fc-btn fc-span2 fc-red"  data-action="clear"  id="calcClear">AC</button>
+      <button class="fc-btn fc-op"             data-action="sign"   id="calcSign">+/−</button>
+      <button class="fc-btn fc-op"             data-value="%"       id="calcPct">%</button>
+      <button class="fc-btn fc-action"         data-value="/"       id="calcDiv">÷</button>
+
+      <button class="fc-btn" data-value="7" id="calc7">7</button>
+      <button class="fc-btn" data-value="8" id="calc8">8</button>
+      <button class="fc-btn" data-value="9" id="calc9">9</button>
+      <button class="fc-btn fc-action" data-value="*" id="calcMul">×</button>
+
+      <button class="fc-btn" data-value="4" id="calc4">4</button>
+      <button class="fc-btn" data-value="5" id="calc5">5</button>
+      <button class="fc-btn" data-value="6" id="calc6">6</button>
+      <button class="fc-btn fc-action" data-value="-" id="calcSub">−</button>
+
+      <button class="fc-btn" data-value="1" id="calc1">1</button>
+      <button class="fc-btn" data-value="2" id="calc2">2</button>
+      <button class="fc-btn" data-value="3" id="calc3">3</button>
+      <button class="fc-btn fc-action" data-value="+" id="calcAdd">+</button>
+
+      <button class="fc-btn fc-span2" data-value="0" id="calc0">0</button>
+      <button class="fc-btn" data-value="." id="calcDot">.</button>
+      <button class="fc-btn fc-equals" data-action="equals" id="calcEq">=</button>
+    </div>
+    <p class="fc-hint">💡 Say "open calculator" anytime</p>
+  </div>
+
+  <!-- ── CAMERA MODAL ─────────────────────────────────── -->
+  <div class="modal-overlay" id="cameraModal" style="display:none">
+    <div class="modal-box camera-modal">
+      <div class="modal-header">
+        <h2 class="modal-title">📸 Camera</h2>
+        <button class="modal-close" id="cameraClose">✕</button>
+      </div>
+      <div class="camera-body">
+        <video id="cameraVideo" autoplay playsinline class="cam-video"></video>
+        <canvas id="cameraCanvas" style="display:none"></canvas>
+      </div>
+      <div class="camera-controls">
+        <button class="cam-snap-btn" id="snapBtn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+          Capture & Download
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── IMAGE ANALYZE MODAL ──────────────────────────── -->
+  <div class="modal-overlay" id="analyzeModal" style="display:none">
+    <div class="modal-box analyze-modal">
+      <div class="modal-header">
+        <h2 class="modal-title">🔍 Image Analysis</h2>
+        <button class="modal-close" id="analyzeClose">✕</button>
+      </div>
+      <div class="analyze-body">
+        <img id="analyzePreview" src="" alt="Preview" class="analyze-img"/>
+        <input type="text" id="analyzeQuestion" class="analyze-q" placeholder="Ask something about this image… (leave blank for auto-analysis)"/>
+        <button class="analyze-btn" id="analyzeSubmit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+          Analyze Image
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── LOADING OVERLAY ──────────────────────────────── -->
+  <div class="loading-screen" id="loadingOverlay" style="display:none">
+    <div class="loading-inner">
+      <div class="spin-ring"></div>
+      <p class="loading-msg" id="loadingText">Thinking…</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
